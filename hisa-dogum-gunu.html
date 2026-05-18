@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nisa'nın Doğum Günü 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#fff0f8 0%,#fce4f4 40%,#eedeff 100%)}
+
+.floaties{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.floaty{position:absolute;animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(110vh) rotate(0deg);opacity:0}10%{opacity:.5}90%{opacity:.3}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
+
+/* HERO */
+.hero{position:relative;z-index:1;text-align:center;padding:50px 16px 30px}
+.big-cat{font-size:6rem;display:block;animation:catBounce 2s ease-in-out infinite;filter:drop-shadow(0 6px 16px rgba(255,100,200,.3))}
+@keyframes catBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.title{font-family:'Pacifico',cursive;font-size:clamp(2.2rem,11vw,3.5rem);background:linear-gradient(135deg,#ff6eb4,#c77dff,#ff85a1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.15;margin:14px 0 8px;filter:drop-shadow(0 3px 10px rgba(199,125,255,.3))}
+.subtitle{font-size:.95rem;color:#c77dff;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+
+.confetti-row{display:flex;justify-content:center;gap:12px;margin-bottom:30px;flex-wrap:wrap}
+.ci{font-size:2rem;animation:wiggle 1.5s ease-in-out infinite}
+.ci:nth-child(2){animation-delay:.2s}.ci:nth-child(3){animation-delay:.4s}.ci:nth-child(4){animation-delay:.6s}.ci:nth-child(5){animation-delay:.8s}.ci:nth-child(6){animation-delay:1s}
+@keyframes wiggle{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.18)}}
+
+/* CAT PARADE */
+.cat-parade{overflow:hidden;white-space:nowrap;position:relative;z-index:1;padding:14px 0;background:rgba(255,255,255,.55);backdrop-filter:blur(8px)}
+.cat-parade-inner{display:inline-block;animation:marchCats 10s linear infinite;font-size:2rem;letter-spacing:16px}
+@keyframes marchCats{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* MESSAGE CARD */
+.card-wrap{padding:0 14px 28px;position:relative;z-index:1}
+.message-card{background:white;border-radius:24px;padding:28px 22px;box-shadow:0 16px 50px rgba(199,125,255,.18),0 0 0 2px rgba(255,110,180,.12);position:relative;overflow:hidden}
+.message-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#ff6eb4,#c77dff,#ff85a1,#ffb3d9,#c77dff);background-size:200%;animation:shimmer 3s linear infinite}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+.message-top{text-align:center;font-size:2rem;margin-bottom:14px}
+.message-text{font-size:1rem;color:#555;line-height:1.85;text-align:center}
+.message-text .hl{color:#c77dff;font-weight:700}.message-text .pk{color:#ff6eb4;font-weight:700}
+
+/* SECRET CARDS */
+.secret-section{position:relative;z-index:1;text-align:center;padding:32px 16px 36px}
+.secret-title{font-family:'Pacifico',cursive;font-size:1.7rem;color:#ff6eb4;margin-bottom:6px}
+.secret-hint{font-size:.85rem;color:#c77dff;font-weight:700;margin-bottom:26px;letter-spacing:1px}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:22px}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(199,125,255,.25);transition:all .3s}
+.dot.active{background:#c77dff;transform:scale(1.3)}
+.dot.done{background:#ff6eb4}
+.card-stage{position:relative;width:290px;height:190px;margin:0 auto 24px;perspective:900px}
+.flip-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,2,.55,.9);cursor:pointer;border-radius:24px}
+.flip-card.flipped{transform:rotateY(180deg)}
+.card-face{position:absolute;width:100%;height:100%;border-radius:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(199,125,255,.25),0 0 0 2px rgba(255,110,180,.15)}
+.card-front{background:linear-gradient(135deg,#ff6eb4,#c77dff)}
+.card-front-emoji{font-size:3.2rem;margin-bottom:10px}
+.card-front-text{font-family:'Pacifico',cursive;color:white;font-size:1rem;opacity:.9}
+.card-back{background:white;transform:rotateY(180deg);padding:22px}
+.card-back-emoji{font-size:2.2rem;margin-bottom:10px}
+.card-back-text{font-size:1.05rem;font-weight:700;color:#c77dff;line-height:1.5}
+.nav-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:8px}
+.nav-btn{background:white;border:none;border-radius:50px;padding:12px 26px;font-family:'Pacifico',cursive;font-size:.9rem;cursor:pointer;box-shadow:0 6px 18px rgba(199,125,255,.2);color:#c77dff;transition:transform .2s;-webkit-tap-highlight-color:transparent}
+.nav-btn:active{transform:scale(.94)}
+.nav-btn.primary{background:linear-gradient(135deg,#ff6eb4,#c77dff);color:white;box-shadow:0 8px 22px rgba(199,125,255,.4)}
+.nav-btn:disabled{opacity:.35;cursor:default;transform:none}
+.counter{font-size:.85rem;color:#bbb;font-weight:700;margin-top:6px}
+.burst{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;display:none}
+.bpopper{position:absolute;animation:popFly 1.8s ease-out forwards;font-size:1.6rem}
+@keyframes popFly{0%{transform:translateY(0) scale(0);opacity:1}100%{transform:translateY(-220px) scale(1.3) rotate(540deg);opacity:0}}
+
+/* MESAJ FORMU */
+.msg-section{position:relative;z-index:1;text-align:center;padding:32px 16px 36px}
+.msg-title{font-family:'Pacifico',cursive;font-size:1.7rem;color:#ff6eb4;margin-bottom:6px}
+.msg-hint{font-size:.85rem;color:#c77dff;font-weight:700;margin-bottom:24px;letter-spacing:1px}
+.msg-box{background:white;border-radius:24px;padding:28px 22px;box-shadow:0 16px 50px rgba(199,125,255,.18),0 0 0 2px rgba(255,110,180,.12);max-width:360px;margin:0 auto;position:relative;overflow:hidden}
+.msg-box::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#ff6eb4,#c77dff,#ff85a1,#ffb3d9,#c77dff);background-size:200%;animation:shimmer 3s linear infinite}
+.msg-input{width:100%;border:2px solid rgba(199,125,255,.25);border-radius:14px;padding:12px 16px;font-family:'Nunito',sans-serif;font-size:1rem;color:#555;outline:none;resize:none;margin-bottom:14px;transition:border .2s}
+.msg-input:focus{border-color:#c77dff}
+.msg-send{width:100%;background:linear-gradient(135deg,#ff6eb4,#c77dff);color:white;font-family:'Pacifico',cursive;font-size:1rem;padding:14px;border-radius:50px;border:none;cursor:pointer;box-shadow:0 8px 22px rgba(199,125,255,.35);transition:transform .2s;-webkit-tap-highlight-color:transparent}
+.msg-send:active{transform:scale(.96)}
+.msg-success{display:none;text-align:center;padding:16px 0}
+.msg-success-emoji{font-size:3rem;margin-bottom:8px}
+.msg-success-text{font-family:'Pacifico',cursive;color:#c77dff;font-size:1.1rem}
+
+/* FINAL */
+.final-message{position:relative;z-index:1;text-align:center;padding:20px 16px 60px}
+.final-text{font-family:'Pacifico',cursive;font-size:1.6rem;color:#c77dff;margin-bottom:8px}
+.final-sub{font-size:.95rem;color:#ff6eb4;font-weight:700}
+
+/* POPUP CONFETTI */
+.popup-confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;display:none}
+.popper{position:absolute;animation:popFly 2s ease-out forwards;font-size:1.8rem}
+@keyframes popFly{0%{transform:translateY(0) scale(0);opacity:1}100%{transform:translateY(-250px) scale(1.4) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="floaties" id="floaties"></div>
+<div class="popup-confetti" id="popupConfetti"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="big-cat">🐱</span>
+  <div class="title">Mutlu Yıllar<br>Nisa! 🎉</div>
+  <div class="subtitle">✨ Doğum Günün Kutlu Olsun ✨</div>
+  <div class="confetti-row">
+    <span class="ci">🌸</span><span class="ci">🐾</span><span class="ci">🎂</span>
+    <span class="ci">🌺</span><span class="ci">😻</span><span class="ci">🌷</span>
+  </div>
+</div>
+
+<!-- CAT PARADE -->
+<div class="cat-parade">
+  <div class="cat-parade-inner">🐱 🌸 🐈 🌺 😸 🌷 🐾 🌼 🐱 🌸 🐈 🌺 😸 🌷 🐾 🌼 🐱 🌸 🐈 🌺 😸 🌷 🐾 🌼 🐱 🌸 🐈 🌺 😸 🌷 🐾 🌼</div>
+</div>
+
+<!-- MESSAGE CARD -->
+<div class="card-wrap" style="margin-top:24px">
+  <div class="message-card">
+    <div class="message-top">💌</div>
+    <p class="message-text">
+      Sevgili <span class="hl">Nisa</span>,<br><br>
+      Bugün senin özel günün! 🎉<br><br>
+      Senin gibi bir <span class="pk">tosta</span> sahip olmak gerçekten çok güzel. Beraber güldüğümüz, saçmaladığımız ve unutamayacağımız tonla eşşekliklerimiz var. 🐱🌸✨<br><br>
+      Ne olursa olsun hep yanında olacağım canım benim, yıllar geçse bile dostluğumuz değişmeyecek hep yanında kalacağım. 🤍<br><br>
+      Her daim yanında olacağım, iyi günde kötü günde hep yanındayım bu asla değişmeyecek. 🖤<br><br>
+      <span class="hl">Doğum günün kutlu olsun!</span> 🎂🎈
+    </p>
+  </div>
+</div>
+
+<!-- SECRET CARDS -->
+<div class="secret-section">
+  <div class="secret-title">💌 Sana Diyeceklerim Var</div>
+  <div class="secret-hint">Karta dokun, sürprizi gör!</div>
+  <div class="dots" id="dots"></div>
+  <div class="card-stage">
+    <div class="flip-card" id="flipCard" onclick="handleFlip()">
+      <div class="card-face card-front">
+        <div class="card-front-emoji" id="frontEmoji">🎀</div>
+        <div class="card-front-text">Dokunmaya kork!</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-back-emoji" id="backEmoji"></div>
+        <div class="card-back-text" id="backText"></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn" id="prevBtn" onclick="prevCard()" disabled>← Geri</button>
+    <button class="nav-btn primary" id="nextBtn" onclick="nextCard()" disabled>İleri →</button>
+  </div>
+  <div class="counter" id="counter">1 / 5</div>
+</div>
+<div class="burst" id="burst"></div>
+
+<!-- MESAJ FORMU -->
+<div class="msg-section">
+  <div class="msg-title">💬 Bana Demek İstediğin Varmı?</div>
+  <div class="msg-hint">Ne düşündüğünü merak ediyorum 🥰</div>
+  <div class="msg-box">
+    <div class="msg-success" id="msgSuccess">
+      <div class="msg-success-emoji">💌</div>
+      <div class="msg-success-text">Mesajın ulaştı!</div>
+    </div>
+    <div id="msgForm">
+      <textarea class="msg-input" id="msgText" rows="4" placeholder="Mesajını buraya yaz... 🌸"></textarea>
+      <button class="msg-send" onclick="sendMsg()">Gönder 💌</button>
+    </div>
+  </div>
+</div>
+
+<!-- CAT PARADE 2 -->
+<div class="cat-parade">
+  <div class="cat-parade-inner">🌸 😻 🌺 🐈 🌼 🌷 😸 🌸 🐾 🌺 🐱 🌼🌸 😻 🌺 🐈 🌼 🌷 😸 🌸 🐾 🌺 🐱 🌼🌸 😻 🌺 🐈 🌼 🌷 😸 🌸 🐾 🌺 🐱 🌼🌸 😻 🌺 🐈 🌼 🌷 😸 🌸 🐾 🌺 🐱 🌼🌸 😻 🌺 🐈🌸 😻 🌺 🐈 🌼 🌷 😸 🌸 🐾 🌺 🐱 🌼 🌼 🌷 😸 🌸 🐾 🌺 🐱 🌼 🌸 😻 🌺 🐈 🌼 🌷 😸 🌸 🐾 🌺 🐱 🌼 🌸 😻 🌺 🐈 🌼 🌷 😸</div>
+</div>
+
+<!-- FINAL -->
+<div class="final-message">
+  <div class="final-text">Hep mutlu kal, Nisa! 💕</div>
+  <div class="final-sub">🐱 Sevgilerle 🌸</div>
+</div>
+
+<script>
+const emojis=['🐱','🌸','💕','🌺','🐾','✨','🌷','😸','💜','🌼','🎀','💗'];
+const floaties=document.getElementById('floaties');
+for(let i=0;i<20;i++){
+  const el=document.createElement('div');
+  el.className='floaty';
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.cssText=`left:${Math.random()*100}vw;font-size:${1+Math.random()*1.2}rem;animation-duration:${9+Math.random()*11}s;animation-delay:${Math.random()*10}s`;
+  floaties.appendChild(el);
+}
+
+/* SECRET CARDS */
+const cards=[
+  {emoji:'🖤',text:'Seninle iyiki tanışmışım 🖤'},
+  {emoji:'🥰',text:'Ne kadar küssek darılsakta gene en sonunda beraberiz 🥰'},
+  {emoji:'🤗',text:'Seni asla bırakmıyacağım 🤗'},
+  {emoji:'🤍',text:'İyiki varsın 🤍'},
+  {emoji:'🖤🤍',text:'İYİKİ DOĞDUN 🖤🤍'},
+];
+const frontEmojis=['🎀','💜','🌸','✨','🎉'];
+let current=0,flipped=false;
+
+function buildDots(){
+  const dotsEl=document.getElementById('dots');
+  dotsEl.innerHTML='';
+  cards.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='dot'+(i===0?' active':'');
+    d.id='dot'+i;
+    dotsEl.appendChild(d);
+  });
+}
+function updateDots(){
+  cards.forEach((_,i)=>{
+    const d=document.getElementById('dot'+i);
+    d.className='dot'+(i===current?' active':i<current?' done':'');
+  });
+}
+function updateNav(){
+  document.getElementById('prevBtn').disabled=current===0;
+  document.getElementById('nextBtn').disabled=!flipped;
+  document.getElementById('counter').textContent=(current+1)+' / '+cards.length;
+}
+function setCard(idx){
+  current=idx;flipped=false;
+  document.getElementById('flipCard').classList.remove('flipped');
+  document.getElementById('frontEmoji').textContent=frontEmojis[idx];
+  document.getElementById('backEmoji').textContent=cards[idx].emoji;
+  document.getElementById('backText').textContent=cards[idx].text;
+  updateDots();updateNav();
+}
+function handleFlip(){
+  const card=document.getElementById('flipCard');
+  if(!flipped){card.classList.add('flipped');flipped=true;burstEffect();updateNav();}
+  else{card.classList.remove('flipped');flipped=false;updateNav();}
+}
+function nextCard(){if(current<cards.length-1)setCard(current+1);}
+function prevCard(){if(current>0)setCard(current-1);}
+function burstEffect(){
+  const container=document.getElementById('burst');
+  container.style.display='block';
+  const items=['🌸','✨','💕','🖤','🤍','💜','🎉','😻','🌷'];
+  for(let i=0;i<20;i++){
+    const el=document.createElement('div');
+    el.className='bpopper';
+    el.textContent=items[Math.floor(Math.random()*items.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.top=(30+Math.random()*60)+'vh';
+    el.style.animationDelay=Math.random()*.5+'s';
+    container.appendChild(el);
+    setTimeout(()=>el.remove(),2200);
+  }
+  setTimeout(()=>{if(!container.children.length)container.style.display='none';},2500);
+}
+buildDots();setCard(0);
+
+/* FORMSPREE */
+async function sendMsg(){
+  const text=document.getElementById('msgText').value.trim();
+  if(!text)return;
+  try{
+    const res=await fetch('https://formspree.io/f/mvzyggle',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({message:text})
+    });
+    if(res.ok){
+      document.getElementById('msgForm').style.display='none';
+      document.getElementById('msgSuccess').style.display='block';
+      burstEffect();
+    }
+  }catch(e){alert('Bir hata oluştu, tekrar dene!');}
+}
+</script>
+</body>
+</html>
