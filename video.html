@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nisa 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;font-family:'Nunito',sans-serif;background:linear-gradient(160deg,#fff0f8 0%,#fce4f4 40%,#eedeff 100%)}
+
+.floaties{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.floaty{position:absolute;animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(110vh) rotate(0deg);opacity:0}10%{opacity:.5}90%{opacity:.3}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
+
+.hero{position:relative;z-index:1;text-align:center;padding:40px 16px 20px}
+.big-cat{font-size:5rem;display:block;animation:catBounce 2s ease-in-out infinite;filter:drop-shadow(0 6px 16px rgba(255,100,200,.3))}
+@keyframes catBounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+.title{font-family:'Pacifico',cursive;font-size:clamp(1.8rem,8vw,2.6rem);background:linear-gradient(135deg,#ff6eb4,#c77dff,#ff85a1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:12px 0 8px;filter:drop-shadow(0 3px 10px rgba(199,125,255,.3))}
+.subtitle{font-size:.9rem;color:#c77dff;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+
+.confetti-row{display:flex;justify-content:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.ci{font-size:1.8rem;animation:wiggle 1.5s ease-in-out infinite}
+.ci:nth-child(2){animation-delay:.2s}.ci:nth-child(3){animation-delay:.4s}.ci:nth-child(4){animation-delay:.6s}.ci:nth-child(5){animation-delay:.8s}
+@keyframes wiggle{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.18)}}
+
+.cat-parade{overflow:hidden;white-space:nowrap;position:relative;z-index:1;padding:12px 0;background:rgba(255,255,255,.55);backdrop-filter:blur(8px)}
+.cat-parade-inner{display:inline-block;animation:marchCats 10s linear infinite;font-size:1.8rem;letter-spacing:14px}
+@keyframes marchCats{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.wrap{max-width:900px;margin:0 auto;padding:24px 12px 20px;text-align:center;position:relative;z-index:1}
+.video-card{background:white;border-radius:24px;padding:10px;box-shadow:0 16px 50px rgba(199,125,255,.2),0 0 0 2px rgba(255,110,180,.12);overflow:hidden;position:relative}
+.video-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#ff6eb4,#c77dff,#ff85a1,#ffb3d9,#c77dff);background-size:200%;animation:shimmer 3s linear infinite;z-index:2}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+.video-card video{width:100%;max-height:80vh;border-radius:16px;display:block;background:black}
+.note-card{background:white;border-radius:20px;padding:20px 20px;margin-top:18px;box-shadow:0 16px 50px rgba(199,125,255,.18),0 0 0 2px rgba(255,110,180,.12);text-align:center;position:relative;overflow:hidden}
+.note-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#ff6eb4,#c77dff,#ff85a1,#ffb3d9,#c77dff);background-size:200%;animation:shimmer 3s linear infinite}
+.note-emoji{font-size:1.6rem;margin-bottom:8px}
+.note-text{font-size:.95rem;color:#555;line-height:1.7}
+.note-text .hl{color:#c77dff;font-weight:700}
+
+.back-btn{display:inline-flex;align-items:center;gap:8px;margin-top:24px;background:white;border:none;border-radius:50px;padding:13px 26px;font-family:'Pacifico',cursive;font-size:.95rem;color:#c77dff;cursor:pointer;box-shadow:0 8px 22px rgba(199,125,255,.25);text-decoration:none;transition:transform .2s;-webkit-tap-highlight-color:transparent}
+.back-btn:active{transform:scale(.95)}
+
+.final-message{position:relative;z-index:1;text-align:center;padding:28px 16px 50px}
+.final-text{font-family:'Pacifico',cursive;font-size:1.4rem;color:#c77dff;margin-bottom:6px}
+.final-sub{font-size:.9rem;color:#ff6eb4;font-weight:700}
+</style>
+</head>
+<body>
+<div class="floaties" id="floaties"></div>
+
+<div class="hero">
+  <span class="big-cat">🐱</span>
+  <div class="title">iyi ki varsın Nisa</div>
+  <div class="subtitle">özel bir şey var senin için</div>
+  <div class="confetti-row">
+    <span class="ci">🎀</span><span class="ci">💜</span><span class="ci">🌸</span><span class="ci">🤍</span><span class="ci">✨</span>
+  </div>
+</div>
+
+<div class="cat-parade">
+  <div class="cat-parade-inner">🐱 🌸 🐈 🌺 😸 🌷 🐾 🌼 🤍 💜 🐱 🌸 🐈 🌺 😸 🌷 🐾 🌼 🤍 💜 🐱 🌸 🐈 🌺 😸 🌷 🐾 🌼 🤍 💜</div>
+</div>
+
+<div class="wrap">
+  <div class="video-card">
+    <video controls autoplay playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Tarayıcın video oynatmayı desteklemiyor.
+    </video>
+  </div>
+
+  <div class="note-card">
+    <div class="note-emoji">🤍</div>
+    <p class="note-text">
+      Bu videoyu izledikten sonra <span class="hl">bakış açımı değiştirdin</span>. İyi ki hayatımdasın. 🤍
+    </p>
+  </div>
+
+  <a href="javascript:void(0)" onclick="history.back()" class="back-btn">💌 Mesaj yazmaya dön</a>
+</div>
+
+<div class="cat-parade">
+  <div class="cat-parade-inner">🌸 😻 🌺 🐈 🌼 🌷 😸 🐾 🌺 🐱 🌼 🤍 💜 🌸 😻 🌺 🐈 🌼 🌷 😸 🐾 🌺 🐱 🌼 🤍 💜</div>
+</div>
+
+<div class="final-message">
+  <div class="final-text">Seni çok seviyorum eşşek 💕</div>
+  <div class="final-sub">🐱 Sevgilerle YumerJK 🌸</div>
+</div>
+
+<script>
+const emojis=['🐱','🌸','💕','🌺','🐾','✨','🌷','😸','💜','🌼','🎀','💗','🤍'];
+const floaties=document.getElementById('floaties');
+for(let i=0;i<20;i++){
+  const el=document.createElement('div');
+  el.className='floaty';
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.cssText=`left:${Math.random()*100}vw;font-size:${1+Math.random()*1.2}rem;animation-duration:${9+Math.random()*11}s;animation-delay:${Math.random()*10}s`;
+  floaties.appendChild(el);
+}
+</script>
+</body>
+</html>
